@@ -1,0 +1,39 @@
+id: 17069
+name: "SaaS 多租户配额与容量工程：分层令牌桶、加权公平分配与 Erlang-C 容量规划"
+version: "1.0"
+format: harbor
+difficulty: expert
+task_type: "性能与容量工程"
+domain: "SaaS 多租户"
+horizon: ultra-long-horizon
+estimated_hours: 18
+timeout_hours: 72
+language: zh-CN
+runtime:
+  python: "3.12"
+  database: sqlite
+  network: none
+  packages: [pytest, pyyaml, ruff, mypy]
+  requirements: environment/requirements.txt
+  dockerfile: environment/Dockerfile
+instruction: instruction.md
+milestones: milestones.json
+solution: solution/solve.sh
+tests: tests/test_outputs.py
+entrypoint: scripts/run.sh
+docs:
+  reproduce: docs/reproduce.md
+  design: docs/design.md
+  milestones_graph: docs/milestones.md
+  telemetry: docs/run-telemetry.jsonl
+  audit_record: docs/audit_record.json
+  mutation_report: docs/mutation_report.json
+  anti_cheat_report: docs/anti_cheat_report.json
+  sources: docs/SOURCES.md
+  test_results: docs/test-results.txt
+grading:
+  reference_must_pass: true
+  empty_must_fail: true
+  min_kill_rate: 1.0
+license: "原创交付物；授权买方用于 AI 训练与评测并允许改写加工（详见 docs/SOURCES.md）"
+tags: [harbor, performance-capacity, saas-multitenant, ultra-long-horizon, verification]

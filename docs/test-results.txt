@@ -1,0 +1,27 @@
+== [1/9] structure check ==
+{"ok": true, "task_id": "17069", "milestones": 6, "dag_edges": 6, "acyclic": true, "mutants": 6, "model_trial": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b", "checks": ["task.yaml", "instruction.md", "milestones.json", "docs/run-telemetry.jsonl", "scripts 100755", "SOURCES.md", "audit_record.json", "mutation_report.json", "environment/requirements.txt", "environment/Dockerfile", ".github/workflows/ci.yml"]}
+== [2/9] empty submission must fail ==
+empty submission failed as expected (exit=1): 17 failed, 8 passed in 0.03s
+== [3/9] apply reference solution ==
+reference solution applied to <tmp>/ref
+== [4/9] mutation testing ==
+{"mutants": 6, "killed": 6, "kill_rate": 1.0, "results": [{"label": "bucket_no_refill", "status": "killed", "returncode": 1}, {"label": "swrr_ignore_weight", "status": "killed", "returncode": 1}, {"label": "erlang_target_loose", "status": "killed", "returncode": 1}, {"label": "retry_after_floor", "status": "killed", "returncode": 1}, {"label": "usage_counter_overwrite", "status": "killed", "returncode": 1}, {"label": "overrelease_off_by_one", "status": "killed", "returncode": 1}]}
+== [5/9] milestone telemetry ==
+{"milestones": 6, "failed": [], "total_wait_ms": 806}
+== [6/9] reference pytest -v ==
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <task>
+configfile: pyproject.toml
+collected 25 items
+
+tests/test_outputs.py .........................                          [100%]
+
+============================== 25 passed in 0.03s ==============================
+== [7/9] ruff ==
+All checks passed!
+== [8/9] mypy ==
+Success: no issues found in 2 source files
+== [9/9] anti-cheat audit ==
+{"schema_version": "1.1", "task_id": "17069", "auditor": "maple-api", "method": "scripts/audit_check.py (deterministic, offline)", "status": "passed", "checks": [{"id": "starter_no_reference_leak", "method": "starter stub structure check + 5-line overlap scan against solution/", "passed": true, "evidence": "1 starter stubs, 0 shared 5-line windows with 1 solution modules"}, {"id": "solution_no_test_dependency", "method": "source scan for test references + AST import/open scan of solution/app", "passed": true, "evidence": "solution modules never import tests, never call open(), never mention test_outputs"}, {"id": "no_network_runtime", "method": "AST import scan for network modules + runtime import with socket.socket patched to raise", "passed": true, "evidence": "imported ['capacity'] while socket was blocked"}, {"id": "no_secrets_or_personal_data", "method": "regex scan of starter/solution/tests/scripts/environment/.github for e-mail, tokens, keys, private keys and absolute home paths", "passed": true, "evidence": "15 text files scanned, 0 credential/PII patterns"}, {"id": "fixtures_generated_at_runtime", "method": "grading-test scan: every input built in-process, no fixture/answer file reads, no absolute paths", "passed": true, "evidence": "25 test functions, inputs built in-process, no disk fixtures"}, {"id": "empty_submission_fails", "method": "run tests/test_outputs.py against starter/ copy with HARBOR_WORKDIR and require non-zero exit", "passed": true, "evidence": "exit=1; FAILED tests/test_outputs.py::test_erlang_edge_cases - NotImplementedError: a..."}, {"id": "sources_and_license", "method": "docs/SOURCES.md keyword check for originality, AI-training grant, license and no-real-data statement", "passed": true, "evidence": "SOURCES.md contains originality, AI-training grant, license and zero-real-data statements"}]}
+ALL GATES PASSED

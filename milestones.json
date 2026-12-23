@@ -1,0 +1,80 @@
+{
+  "task_id": "17069",
+  "title": "SaaS 多租户配额与容量工程：分层令牌桶、加权公平分配与 Erlang-C 容量规划",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与规格骨架",
+      "depends_on": [],
+      "checkpoint": "task.yaml / instruction.md / 目录结构通过 validate_structure.py",
+      "check": "python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "令牌桶与并发配额",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "桶回填、burst 上限、retry_after_ms 取整与并发放行/释放全部断言通过",
+      "check": "pytest tests/test_outputs.py -k 'bucket or concurrency' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "加权公平分配与全局容量",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "权重 3:1 分配 3:1、噪声租户不饿死、全局满载返回 GLOBAL_CAPACITY",
+      "check": "pytest tests/test_outputs.py -k 'fair or global' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "SQLite 审计账本",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "admission_log 行数与 usage_counters 聚合和内存计数一致",
+      "check": "pytest tests/test_outputs.py -k 'sqlite or audit' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "Erlang-C 容量规划",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "副本数对目标时延单调，且满足目标 P95 的队列检查",
+      "check": "pytest tests/test_outputs.py -k 'erlang' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解通过、6/6 变异被杀、遥测字段齐全、反作弊审计 7/7、ruff/mypy 0",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "17069",
+  "provider": "pollinations.ai (OpenAI-compatible endpoint)",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "requested_model": "openai",
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "run_at": "2026-12-23T13:46:47+00:00",
+  "duration_seconds": 1.0,
+  "rounds": 2,
+  "protocol": "single-shot compact prompt (<=130 lines), continuation rounds if capped",
+  "tokens_in": 7023,
+  "tokens_out": 2764,
+  "finish_reason": "stop",
+  "code_chars": 10383,
+  "code_lines": 261,
+  "test_returncode": 1,
+  "tests_passed": 12,
+  "tests_failed": 13,
+  "tests_errors": 0,
+  "behavior_returncode": 1,
+  "behavior_tests_passed": 4,
+  "behavior_tests_failed": 13,
+  "behavior_tests_errors": 0,
+  "summary_line": "FAILED tests/test_outputs.py::test_decision_log_and_usage_counters - Attribut...",
+  "tail": [
+    "FAILED tests/test_outputs.py::test_global_capacity_fair_share_3_to_1 - Attrib...",
+    "FAILED tests/test_outputs.py::test_noisy_tenant_cannot_starve_quiet - Attribu...",
+    "FAILED tests/test_outputs.py::test_sqlite_audit_ledger - AttributeError: 'Adm...",
+    "FAILED tests/test_outputs.py::test_decision_log_and_usage_counters - Attribut..."
+  ],
+  "prompt_chars": 5294,
+  "artifacts": [
+    "docs/model_trial/model_output.py",
+    "docs/model_trial/raw_response.txt"
+  ]
+}

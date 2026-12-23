@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "task_id": "17069",
+  "auditor": "maple-api",
+  "method": "scripts/audit_check.py (deterministic, offline)",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "starter_no_reference_leak",
+      "method": "starter stub structure check + 5-line overlap scan against solution/",
+      "passed": true,
+      "evidence": "1 starter stubs, 0 shared 5-line windows with 1 solution modules"
+    },
+    {
+      "id": "solution_no_test_dependency",
+      "method": "source scan for test references + AST import/open scan of solution/app",
+      "passed": true,
+      "evidence": "solution modules never import tests, never call open(), never mention test_outputs"
+    },
+    {
+      "id": "no_network_runtime",
+      "method": "AST import scan for network modules + runtime import with socket.socket patched to raise",
+      "passed": true,
+      "evidence": "imported ['capacity'] while socket was blocked"
+    },
+    {
+      "id": "no_secrets_or_personal_data",
+      "method": "regex scan of starter/solution/tests/scripts/environment/.github for e-mail, tokens, keys, private keys and absolute home paths",
+      "passed": true,
+      "evidence": "15 text files scanned, 0 credential/PII patterns"
+    },
+    {
+      "id": "fixtures_generated_at_runtime",
+      "method": "grading-test scan: every input built in-process, no fixture/answer file reads, no absolute paths",
+      "passed": true,
+      "evidence": "25 test functions, inputs built in-process, no disk fixtures"
+    },
+    {
+      "id": "empty_submission_fails",
+      "method": "run tests/test_outputs.py against starter/ copy with HARBOR_WORKDIR and require non-zero exit",
+      "passed": true,
+      "evidence": "exit=1; FAILED tests/test_outputs.py::test_erlang_edge_cases - NotImplementedError: a..."
+    },
+    {
+      "id": "sources_and_license",
+      "method": "docs/SOURCES.md keyword check for originality, AI-training grant, license and no-real-data statement",
+      "passed": true,
+      "evidence": "SOURCES.md contains originality, AI-training grant, license and zero-real-data statements"
+    }
+  ]
+}

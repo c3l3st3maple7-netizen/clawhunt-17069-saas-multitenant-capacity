@@ -1,0 +1,37 @@
+{
+  "mutants": 6,
+  "killed": 6,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "bucket_no_refill",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "swrr_ignore_weight",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "erlang_target_loose",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "retry_after_floor",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "usage_counter_overwrite",
+      "status": "killed",
+      "returncode": 1
+    },
+    {
+      "label": "overrelease_off_by_one",
+      "status": "killed",
+      "returncode": 1
+    }
+  ]
+}
